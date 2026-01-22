@@ -1,0 +1,17 @@
+name: Pipeline de seguridad
+on: [push]
+jobs:
+  security-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.x'
+      - name: Install Selenium
+        run: pip install selenium
+      - name: Unit Tests
+        run: python3 -m unittest test_vault.py
+      - name: Security Attack
+        run: python3 attack_bot.py
